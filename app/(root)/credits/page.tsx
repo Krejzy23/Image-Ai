@@ -10,7 +10,7 @@ import Checkout from "@/components/shared/Checkout";
 import { SignedIn } from "@clerk/nextjs";
 
 const Credits = async () => {
-  const { userId } = auth();
+  const { userId } = await auth();
 
   if (!userId) redirect("/sign-in");
 

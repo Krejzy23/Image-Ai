@@ -6,7 +6,8 @@ import Image from 'next/image'
 import { Collection } from "@/components/shared/Collection"
 import { getAllImages } from '@/lib/actions/image.actions'
 
-const Home = async ({ searchParams }: SearchParamProps) => {
+const Home = async (props: SearchParamProps) => {
+  const searchParams = await props.searchParams;
   const page = Number(searchParams?.page) || 1;
   const searchQuery = (searchParams?.query as string) || '';
   const images = await getAllImages({ page, searchQuery })

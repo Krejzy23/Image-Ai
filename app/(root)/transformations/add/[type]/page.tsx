@@ -6,8 +6,14 @@ import { auth } from '@clerk/nextjs/server';
 
 import { redirect } from "next/navigation";
 
-const AddTranformationTypePage = async ({ params: { type } }:SearchParamProps) => {
-  const { userId } = auth();
+const AddTranformationTypePage = async (props:SearchParamProps) => {
+  const params = await props.params;
+
+  const {
+    type
+  } = params;
+
+  const { userId } = await auth();
   const transformation = transformationTypes[type];
 
   if(!userId) redirect('/sign-in')
